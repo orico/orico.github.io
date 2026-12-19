@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A seven-stage framework for designing an AI system, from the business problem to scale.">
+
+<title>AI System Design – Building And Managing High-Impact AI Teams</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../building-ai-products/ai-sd-example.html" rel="next">
+<link href="../building-ai-products/index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3fa94827e3dc895fff3ce93c1207c1b4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1562915e16a7bb36b6a85835f6e478fd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-544e4bf65027da4992beea3205625896.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ffc861c2b4523c460050c49e393cc1d3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-544e4bf65027da4992beea3205625896.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Search",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">High-Impact AI Teams</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../intro.html" aria-current="page"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About the author</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../references.html"> 
+<span class="menu-text">References</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../building-ai-products/index.html">Building AI Products</a></li><li class="breadcrumb-item"><a href="../building-ai-products/ai-system-design.html"><span class="chapter-title">AI System Design</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../team-building/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Team Building</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: Team Building">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/hiring-ai-roles.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Hiring for AI Roles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/ai-data-scientist.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Data Scientist</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/ai-consultant.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The AI Consultant</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/ai-engineer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The AI Engineer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/ai-agents.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Integrating AI Agents as Team Members</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/ai-team-lead.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The AI Team Lead</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/machine-learning-engineer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Machine Learning Engineer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/ai-product-manager.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The AI Product Manager</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/hiring-process.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A Practical, Three-Step Hiring Process</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/ai-squads.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transitioning from AI Teams to AI Squads</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-building/conclusion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Summary and Conclusion</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../team-operations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Team Operations and Methodologies</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Team Operations and Methodologies">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-operations/agile-for-ai.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Agile for AI and Data: Flexeegile</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-operations/frameworks.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">AI and Data Science Frameworks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-operations/project-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Project Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-operations/request-management.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Managing Requests in Analytics and Data Science</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../team-operations/conclusion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Summary and Conclusion</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../ai-culture/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">AI Culture</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: AI Culture">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-culture/pillars.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Three Pillars of a Successful AI Team</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-culture/growing-people.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Keeping and Growing AI People</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-culture/responsible-ai.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Responsible AI as a Team Habit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ai-culture/conclusion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Summary and Conclusion</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../managing-ai-products/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Managing AI Products</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Managing AI Products">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../managing-ai-products/project-selection.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing Which AI Projects to Do</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../managing-ai-products/good-enough.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deciding When an AI Product Is Good Enough to Ship</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../managing-ai-products/business-impact.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Proving Business Impact</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../managing-ai-products/conclusion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Summary and Conclusion</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../building-ai-products/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Building AI Products</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Building AI Products">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../building-ai-products/ai-system-design.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">AI System Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../building-ai-products/ai-sd-example.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A Worked Example: The Customer Support Assistant</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../building-ai-products/ai-self-healing-systems.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Self-Healing Agentic Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../building-ai-products/conclusion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Summary and Conclusion</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../closing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Where to Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">About the Author</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-expanding-role-of-the-data-scientist" id="toc-the-expanding-role-of-the-data-scientist" class="nav-link active" data-scroll-target="#the-expanding-role-of-the-data-scientist">The Expanding Role of the Data Scientist</a></li>
+  <li><a href="#design-before-you-build" id="toc-design-before-you-build" class="nav-link" data-scroll-target="#design-before-you-build">Design Before You Build</a></li>
+  <li><a href="#the-framework-at-a-glance" id="toc-the-framework-at-a-glance" class="nav-link" data-scroll-target="#the-framework-at-a-glance">The Framework at a Glance</a></li>
+  <li><a href="#stage-1-problem" id="toc-stage-1-problem" class="nav-link" data-scroll-target="#stage-1-problem">Stage 1: Problem</a></li>
+  <li><a href="#stage-2-requirements" id="toc-stage-2-requirements" class="nav-link" data-scroll-target="#stage-2-requirements">Stage 2: Requirements</a></li>
+  <li><a href="#stage-3-entities-and-interface" id="toc-stage-3-entities-and-interface" class="nav-link" data-scroll-target="#stage-3-entities-and-interface">Stage 3: Entities and Interface</a></li>
+  <li><a href="#stage-4-ai-strategy" id="toc-stage-4-ai-strategy" class="nav-link" data-scroll-target="#stage-4-ai-strategy">Stage 4: AI Strategy</a></li>
+  <li><a href="#stage-5-system-design" id="toc-stage-5-system-design" class="nav-link" data-scroll-target="#stage-5-system-design">Stage 5: System Design</a>
+  <ul class="collapse">
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#features" id="toc-features" class="nav-link" data-scroll-target="#features">Features</a></li>
+  <li><a href="#training" id="toc-training" class="nav-link" data-scroll-target="#training">Training</a></li>
+  <li><a href="#inference" id="toc-inference" class="nav-link" data-scroll-target="#inference">Inference</a></li>
+  <li><a href="#three-shared-parts" id="toc-three-shared-parts" class="nav-link" data-scroll-target="#three-shared-parts">Three Shared Parts</a></li>
+  </ul></li>
+  <li><a href="#stage-6-release-and-observe" id="toc-stage-6-release-and-observe" class="nav-link" data-scroll-target="#stage-6-release-and-observe">Stage 6: Release and Observe</a></li>
+  <li><a href="#stage-7-scale" id="toc-stage-7-scale" class="nav-link" data-scroll-target="#stage-7-scale">Stage 7: Scale</a></li>
+  <li><a href="#what-runs-through-every-stage" id="toc-what-runs-through-every-stage" class="nav-link" data-scroll-target="#what-runs-through-every-stage">What Runs Through Every Stage</a></li>
+  <li><a href="#iterate-dont-waterfall" id="toc-iterate-dont-waterfall" class="nav-link" data-scroll-target="#iterate-dont-waterfall">Iterate, Don’t Waterfall</a></li>
+  <li><a href="#from-models-to-sustainable-ai-systems" id="toc-from-models-to-sustainable-ai-systems" class="nav-link" data-scroll-target="#from-models-to-sustainable-ai-systems">From Models to Sustainable AI Systems</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../building-ai-products/index.html">Building AI Products</a></li><li class="breadcrumb-item"><a href="../building-ai-products/ai-system-design.html"><span class="chapter-title">AI System Design</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">AI System Design</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="book-page-header">
+<div class="book-page-eyebrow">
+<a href="../building-ai-products/index.html">Part V · Building AI Products</a>
+</div>
+<section class="level1 book-page-title unnumbered unlisted">
+<h1 class="book-page-title unnumbered unlisted">AI System Design</h1>
+<div class="book-byline">
+<img src="../images/ori-cohen.jpg" class="img-fluid" alt="Dr.&nbsp;Ori Cohen"><span class="book-byline-name">Dr.&nbsp;Ori Cohen</span>
+</div>
+<div class="book-chapter-download">
+<a href="ai-system-design.pdf" class="book-chapter-pdf">Download this chapter (PDF)</a>
+</div>
+</section>
+</div>
+<section id="the-expanding-role-of-the-data-scientist" class="level2">
+<h2 class="anchored" data-anchor-id="the-expanding-role-of-the-data-scientist">The Expanding Role of the Data Scientist</h2>
+<div class="book-lede">
+<p>The opening of this part argued that the AI industry has created a new and often unspoken expectation: data scientists are no longer responsible only for building models, but for designing complete AI systems. While some practitioners come from computer science backgrounds, system design has rarely been the core competency of data science as a discipline. Most data scientists are trained to optimize models, experiment with features, and improve metrics, not to reason about system boundaries, architectural trade-offs, or long-term operational behavior. This gap has become increasingly visible as AI systems move from experimentation into mission-critical production environments.</p>
+</div>
+</section>
+<section id="design-before-you-build" class="level2">
+<h2 class="anchored" data-anchor-id="design-before-you-build">Design Before You Build</h2>
+<p>Traditional data science works bottom-up. Work begins with data exploration and modeling, and once a model meets performance expectations, attention shifts to productionization. Infrastructure is then built reactively around the model, and architecture emerges as a consequence of the model rather than as a deliberate design. This can work for an isolated use case, but it often leads to fragile systems, hidden coupling, and costly redesigns as requirements evolve.</p>
+<p>Established engineering disciplines work top-down. They define responsibilities, interactions, and constraints at the highest level, long before individual components are implemented. Seen this way, AI development is a systems engineering problem, with layers of its own (data pipelines, training loops, inference services, monitoring, governance) that cannot be treated as peripheral concerns.</p>
+<p>Starting with a design lets a team align stakeholders before implementation begins, reason explicitly about trade-offs, and plan for growth, reliability, and operational complexity from the outset, rather than retrofitting them after deployment.</p>
+<p>The framework in this chapter builds on two sources: the <a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction">delivery framework</a> from Hello Interview <span class="citation" data-cites="king2024">(<a href="../references.html#ref-king2024" role="doc-biblioref">King and Mai 2024</a>)</span>, which orders a software system design from requirements to deep dives, and the <a href="https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines">FTI (feature, training, inference) pipelines model</a> from Hopsworks <span class="citation" data-cites="dowling2023">(<a href="../references.html#ref-dowling2023" role="doc-biblioref">Dowling 2023</a>)</span>, which splits a machine learning system into independent pipelines. The first knows nothing about AI. The second starts after the product questions have been answered and stops before release and scale. The framework here joins them and adds what both leave out.</p>
+</section>
+<section id="the-framework-at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="the-framework-at-a-glance">The Framework at a Glance</h2>
+<p>The framework has seven stages. Each stage answers one question and produces one written output, and the next stage starts from that output. That is what makes the stages modular: a team can redo one stage without redoing the others, as long as its output keeps the same shape.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ai-system-design-high-level-flow.png" class="img-fluid figure-img" alt="Flowchart of seven stages from top to bottom: 1 Problem, 2 Requirements, 3 Entities and interface, 4 AI strategy, 5 System design (data, features, training, inference), 6 Release and observe, 7 Scale. Three dotted arrows go back: from Release and observe to Problem when the target is missed, from Release and observe to System design as feedback becomes data, and from Scale to System design when a bottleneck changes the design."></p>
+<figcaption>The seven stages of AI system design, with the three loops that send a team back to an earlier stage</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 45%">
+<col style="width: 21%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>The question it answers</th>
+<th>Its output</th>
+<th>Who leads</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Problem</td>
+<td>What is the business problem, and how will we know it is solved?</td>
+<td>A one-page problem statement with a target</td>
+<td>Product</td>
+</tr>
+<tr class="even">
+<td>2. Requirements</td>
+<td>What must the system do, and how well?</td>
+<td>A requirements list with a priority line</td>
+<td>Product with engineering</td>
+</tr>
+<tr class="odd">
+<td>3. Entities and interface</td>
+<td>What are the things in the system, and how is it called?</td>
+<td>An entity list and an API contract</td>
+<td>Engineering</td>
+</tr>
+<tr class="even">
+<td>4. AI strategy</td>
+<td>Which kind of AI, and built or bought?</td>
+<td>A short record of decisions and their reasons</td>
+<td>Data science</td>
+</tr>
+<tr class="odd">
+<td>5. System design</td>
+<td>What are the parts, and what joins them?</td>
+<td>A system map</td>
+<td>Engineering with data science</td>
+</tr>
+<tr class="even">
+<td>6. Release and observe</td>
+<td>How does a new version reach users safely, and how do we see it working?</td>
+<td>A release gate and a monitoring plan</td>
+<td>Machine learning operations</td>
+</tr>
+<tr class="odd">
+<td>7. Scale</td>
+<td>What breaks first as load grows?</td>
+<td>A list of bottlenecks and the fix for each</td>
+<td>Engineering with machine learning operations</td>
+</tr>
+</tbody>
+</table>
+<p>Stages 1 to 3 are product and software engineering. Stage 4 is where AI enters. Stage 5 is the DFTI model: data, features, training and inference. Stages 6 and 7 are operations. No single role can complete the framework alone, which is the point.</p>
+</section>
+<section id="stage-1-problem" class="level2">
+<h2 class="anchored" data-anchor-id="stage-1-problem">Stage 1: Problem</h2>
+<p>Every AI system design begins with the business, not with the model. Describe the business flow: how value is created, how users interact with the system, and where a prediction or a decision enters a real-world process.</p>
+<p>Answer four questions:</p>
+<ul>
+<li>Who are the users, and what are they trying to get done?</li>
+<li>At which point in the flow does the AI make or support a decision?</li>
+<li>What is the success measure, and what value must it reach?</li>
+<li>What happens today, without AI?</li>
+</ul>
+<p>The answer to the last question is the baseline that everything later is compared with. The success measure and its target are the most reused output of the whole framework: stage 6 gates every release on them.</p>
+</section>
+<section id="stage-2-requirements" class="level2">
+<h2 class="anchored" data-anchor-id="stage-2-requirements">Stage 2: Requirements</h2>
+<p>Requirements turn the problem into a list the team can build against. Write three kinds.</p>
+<ul>
+<li><strong>Functional requirements</strong> say what users should be able to do and how the system should respond. Order them, and draw a <strong>priority line</strong>: above the line is the first version, below it is later.</li>
+<li><strong>Non-functional requirements</strong> say how the system must behave under load, failure, and growth: latency, availability, scalability, cost, and compliance with privacy law.</li>
+<li><strong>AI quality requirements</strong> are the ones software checklists miss: how often the system may be wrong and what a wrong answer costs, how fresh its knowledge must be, and what it must be able to explain. Fairness, transparency, and privacy belong here as requirements, not as afterthoughts.</li>
+</ul>
+<p>Close the stage by naming the numbers that drive scale: how many users or customers, how many requests, how much data, how many experiments. Stage 7 returns to them.</p>
+</section>
+<section id="stage-3-entities-and-interface" class="level2">
+<h2 class="anchored" data-anchor-id="stage-3-entities-and-interface">Stage 3: Entities and Interface</h2>
+<p>Once requirements are established, the system’s core entities take shape. Users, actions, events, decisions, and data objects form the conceptual foundation of the design. Keep the list short; three to five entities are enough to start.</p>
+<p>Interfaces and APIs then turn these concepts into explicit interaction points. For an AI system the contract has an extra part. Beyond input and output, it states how confident the system is in its answer and what happens when the model cannot answer: a fallback, a default, or a handover to a person.</p>
+</section>
+<section id="stage-4-ai-strategy" class="level2">
+<h2 class="anchored" data-anchor-id="stage-4-ai-strategy">Stage 4: AI Strategy</h2>
+<p>Only now does the question of which AI to use come up. A few decisions shape everything that follows, so make them explicitly and write down the reason for each.</p>
+<ul>
+<li><strong>Start with a simple baseline.</strong> Rules or a simple model show whether the problem needs anything more.</li>
+<li><strong>Choose the kind of model</strong>: rules, a classical model (supervised, unsupervised, reinforcement learning), or a large language model. Judge the architecture against the requirements from stage 2, latency above all.</li>
+<li><strong>Build or buy.</strong> A hosted model behind an API, or a model the team hosts itself.</li>
+<li><strong>One model or many.</strong> One shared model, or one per customer or segment.</li>
+<li><strong>How the model learns the domain</strong>: retrieval of approved knowledge, fine-tuning, or training from scratch.</li>
+<li><strong>Where a person stays in the loop.</strong></li>
+</ul>
+<p>Each choice is a hypothesis. Stage 6 tests it against the target from stage 1.</p>
+</section>
+<section id="stage-5-system-design" class="level2">
+<h2 class="anchored" data-anchor-id="stage-5-system-design">Stage 5: System Design</h2>
+<p>The high-level architecture is built around what I call the DFTI model: data, features, training, and inference. It takes the FTI pipelines model, which starts at the features, and puts a data stage in front of it. The system is four pipelines, each with one job. They never call each other directly. They are joined only through shared stores, so each can be built, run, and scaled by a different team on a different schedule.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/ai-system-design-dfti-map.png" class="img-fluid figure-img" alt="Flowchart from top to bottom. Source systems feed the data pipeline: ingest with one loader per source, raw store, change feed and queue. The features pipeline cleans, checks and transforms, and writes to the feature store. A retrieval client, shared by training and inference, reads the feature store. The training pipeline builds the training set or the prompts, trains or fine-tunes, and produces a candidate with its experiment record, which goes to the model registry and prompt store. Release and observe evaluates the candidate against the target, decides whether to promote it, and rolls it out. The inference pipeline goes from the API through fetching context, building the input and the model gateway to checking the output. Monitoring watches the service, model, data, pipelines and prompts, and what it finds returns to the data pipeline as new data."></p>
+<figcaption>The system map: four pipelines joined by shared stores, with release and monitoring around them</figcaption>
+</figure>
+</div>
+<p>All four pipelines have the same shape: something to read, one job, a store to write to, and a contract that the others rely on.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 18%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pipeline</th>
+<th>Reads</th>
+<th>Its one job</th>
+<th>Writes to</th>
+<th>The contract others rely on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data</td>
+<td>Source systems</td>
+<td>Bring raw records in and publish what changed</td>
+<td>Raw store, change feed</td>
+<td>The raw record schema</td>
+</tr>
+<tr class="even">
+<td>Features</td>
+<td>The change feed</td>
+<td>Turn raw records into model inputs</td>
+<td>Feature store</td>
+<td>A versioned feature record</td>
+</tr>
+<tr class="odd">
+<td>Training</td>
+<td>The feature store</td>
+<td>Produce a candidate model or prompt</td>
+<td>Model registry, prompt store</td>
+<td>A versioned candidate with its results</td>
+</tr>
+<tr class="even">
+<td>Inference</td>
+<td>A request, the feature store, the promoted model</td>
+<td>Answer the request</td>
+<td>The response, and logs</td>
+<td>The API from stage 3</td>
+</tr>
+</tbody>
+</table>
+<section id="data" class="level3">
+<h3 class="anchored" data-anchor-id="data">Data</h3>
+<p>Data quality and availability shape the architecture long before a model is chosen. The data pipeline has one loader per source, keeps every raw record, and publishes a feed of what changed, so that later pipelines react to changes instead of re-reading everything.</p>
+</section>
+<section id="features" class="level3">
+<h3 class="anchored" data-anchor-id="features">Features</h3>
+<p>The features pipeline cleans, checks, and transforms raw records into the inputs a model uses. For a classical model these are computed columns. For a language model they are chunks of text with their embeddings. Each record carries the version of the logic that produced it, so that a signal means the same thing everywhere it is used.</p>
+</section>
+<section id="training" class="level3">
+<h3 class="anchored" data-anchor-id="training">Training</h3>
+<p>The training pipeline produces a candidate: a trained or fine-tuned model, or a new prompt. It records the experiment that produced the candidate, so that any result can be repeated. Training data, time, cost, hardware, and environment are decided here, each against the requirements from stage 2.</p>
+</section>
+<section id="inference" class="level3">
+<h3 class="anchored" data-anchor-id="inference">Inference</h3>
+<p>The inference pipeline answers a request through the API from stage 3. It fetches context, builds the model’s input, calls the model, and checks the output before it leaves. Latency, batching, and deployment topology are decided here.</p>
+</section>
+<section id="three-shared-parts" class="level3">
+<h3 class="anchored" data-anchor-id="three-shared-parts">Three Shared Parts</h3>
+<p>Three parts sit between the pipelines and keep them independent.</p>
+<ul>
+<li><strong>The retrieval client</strong> is the one piece of code that reads the feature store. Training and inference both use it, so a model sees the same inputs in production that it saw in training.</li>
+<li><strong>The model gateway</strong> is the one entry point to every model, hosted or self-hosted. It is driven by configuration that holds the credentials, model version, prompt version, and endpoint. Swapping a model becomes a configuration change, not a code change.</li>
+<li><strong>The run configuration</strong> describes one pipeline run: which steps run, the settings of each step, and the model and version it produces. Every run can be repeated and compared with another.</li>
+</ul>
+</section>
+</section>
+<section id="stage-6-release-and-observe" class="level2">
+<h2 class="anchored" data-anchor-id="stage-6-release-and-observe">Stage 6: Release and Observe</h2>
+<p>A candidate is not a release. This stage decides how a new version reaches users and how the team sees it working.</p>
+<ul>
+<li><strong>Evaluate</strong> offline, and again in continuous integration, on a fixed set of real cases, against the quality targets set in stage 2. The target from stage 1 measures what users do, so it can only be checked on live traffic, during the rollout below. Decide the metrics and thresholds, and whether evaluation runs offline, in real time, or in batches. Evaluating a large amount of data on every change is expensive, so choose what runs when.</li>
+<li><strong>Test</strong> like any software: unit, integration, end-to-end, and performance tests, plus schema checks on what flows between pipelines, for example with Pydantic.</li>
+<li><strong>Gate</strong> the release. A candidate that misses its quality targets is not promoted.</li>
+<li><strong>Roll out</strong> gradually: in shadow beside the current version, to a small share of traffic, or as an A/B test. Compare the success measure with the target from stage 1 as the share grows, and roll back if it is missed.</li>
+<li><strong>Monitor</strong> five things: the service, the model, the data, the pipelines, and the prompts.</li>
+<li><strong>Close the feedback loop.</strong> What users do with the system’s answers returns to the data pipeline as new data.</li>
+</ul>
+</section>
+<section id="stage-7-scale" class="level2">
+<h2 class="anchored" data-anchor-id="stage-7-scale">Stage 7: Scale</h2>
+<p>The first version only has to work. This stage makes it hold. Take each non-functional requirement from stage 2 and each scale number named there, walk it through each pipeline from stage 5, and ask what breaks first.</p>
+<p>The fixes are the familiar tools of distributed systems: queues, caching, indexing and partitioning the stores, load balancing, and stateless services. AI adds its own: distributed training, parallel experiments, smaller or compressed models, and the cost of every model call.</p>
+<p>Because the pipelines are joined only through stores, each one scales on its own. A burst of user traffic scales inference without touching training.</p>
+</section>
+<section id="what-runs-through-every-stage" class="level2">
+<h2 class="anchored" data-anchor-id="what-runs-through-every-stage">What Runs Through Every Stage</h2>
+<p>Three concerns belong to no single stage.</p>
+<ul>
+<li><strong>Configuration and versioning.</strong> Data, features, models, prompts, and code are all versioned, and a run is described by its configuration. Without this, a result cannot be reproduced and nobody can explain why the system changed.</li>
+<li><strong>Guardrails and governance.</strong> Ethical and regulatory constraints, including fairness, transparency, explainability, and privacy, impose obligations that cannot be solved at the model level alone. They start as requirements in stage 2, become checks on inputs and outputs in stage 5, and become monitored measures in stage 6.</li>
+<li><strong>Observability.</strong> Every pipeline reports what it did. Tests and monitors are a layer that produces insight, not only alarms.</li>
+</ul>
+</section>
+<section id="iterate-dont-waterfall" class="level2">
+<h2 class="anchored" data-anchor-id="iterate-dont-waterfall">Iterate, Don’t Waterfall</h2>
+<p>The stages are ordered, but the work is not a single pass. On the first pass, go through all seven stages thinly, with the simple baseline from stage 4. A thin system that runs end to end teaches more than a perfect design of one stage.</p>
+<p>Then loop. Three loops are built into the framework:</p>
+<ul>
+<li><strong>From stage 6 back to stage 1.</strong> The target was missed, or it turned out to be the wrong target.</li>
+<li><strong>From stage 6 back to the data pipeline.</strong> Feedback from production becomes new data.</li>
+<li><strong>From stage 7 back to stage 5.</strong> A bottleneck changes the design.</li>
+</ul>
+<p>Because each stage has a written output, a loop reopens only the stage it reaches.</p>
+</section>
+<section id="from-models-to-sustainable-ai-systems" class="level2">
+<h2 class="anchored" data-anchor-id="from-models-to-sustainable-ai-systems">From Models to Sustainable AI Systems</h2>
+<p>The framework is not specific to language models. A customer churn prediction system for a subscription service goes through the same seven stages: the problem is not to predict churn accurately but to enable an action that keeps a customer, and that shapes everything from the requirements to the release gate.</p>
+<p>This methodology reframes AI development from model building to system engineering. Models become components within a larger structure rather than the focal point of the effort. Success is measured not only by predictive performance, but by how effectively the system integrates into the business, scales with demand, adapts to change, and operates responsibly over time. This shift, from models to systems, is essential for building AI that lasts.</p>
+<p>The next chapter works through a full example, a customer support assistant, stage by stage.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-dowling2023" class="csl-entry" role="listitem">
+Dowling, Jim. 2023. <span>“From MLOps to ML Systems with Feature/Training/Inference Pipelines.”</span> Hopsworks. <a href="https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines">https://www.hopsworks.ai/post/mlops-to-ml-systems-with-fti-pipelines</a>.
+</div>
+<div id="ref-king2024" class="csl-entry" role="listitem">
+King, Evan, and Stefan Mai. 2024. <span>“System Design in a Hurry: Introduction.”</span> Hello Interview. <a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction">https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../building-ai-products/index.html" class="pagination-link" aria-label="Building AI Products">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Building AI Products</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../building-ai-products/ai-sd-example.html" class="pagination-link" aria-label="A Worked Example: The Customer Support Assistant">
+        <span class="nav-page-text"><span class="chapter-title">A Worked Example: The Customer Support Assistant</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2018–2026 Dr.&nbsp;Ori Cohen. All rights reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar"></div></div>
+<script>
+  (function () {
+    var progress = document.querySelector(".reading-progress");
+    if (!progress) return;
+    var bar = progress.querySelector(".reading-progress-bar");
+    // The bar hangs under the top bar, whatever height that has.
+    var topBar = document.getElementById("quarto-header");
+    if (topBar) topBar.appendChild(progress);
+    function update() {
+      var page = document.documentElement;
+      var scrollable = page.scrollHeight - page.clientHeight;
+      var share = scrollable > 0 ? page.scrollTop / scrollable : 0;
+      bar.style.transform = "scaleX(" + share + ")";
+    }
+    document.addEventListener("scroll", update, { passive: true });
+    update();
+  })();
+</script>
+
+
+
+
+</body></html>
